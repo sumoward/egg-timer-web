@@ -9,3 +9,31 @@
 @media(max-width:1000px){.page{width:calc(100% - 56px)}.kitchen{gap:35px}.timer-card{padding:21px}.texture{font-size:9px}.how{grid-template-columns:1fr 1fr 1fr}.ritual-title{grid-column:1/-1;display:flex;align-items:center;gap:20px}.ritual-title .eyebrow{margin:0}.ritual-title h2{font-size:27px}}
 @media(max-width:700px){.page{width:calc(100% - 40px);max-width:500px}.header{height:82px}.brand{font-size:21px;gap:9px}.brand-egg{width:19px;height:25px}.brand-dot{margin-left:-9px}.install{padding:8px 11px;font-size:11px;gap:7px}.intro{padding-top:23px;align-items:flex-start;gap:12px}.intro .eyebrow{font-size:8px;letter-spacing:1px;gap:5px}.intro .eyebrow>span{font-size:17px}.offline{font-size:9px;white-space:nowrap;padding-top:1px;gap:4px}.kitchen{grid-template-columns:1fr;gap:23px;padding:26px 0 35px}h1{font-size:67px;line-height:.98}.lede{font-size:14px;margin-top:14px}.lede br{display:none}.section-label{margin-top:25px}.presets{gap:9px}.preset{padding:15px 4px 12px}.egg-cut{width:38px;height:49px;margin-bottom:8px}.egg-cut>span{left:6px;right:6px;bottom:7px;height:25px}.egg-cut.soft>span{height:25px}.texture{font-size:9px;margin:0 0 7px}.preset strong{font-size:13px}.minutes{font-size:18px}.preset-help{font-size:10px;margin-top:9px}.method{margin-top:14px;padding-top:13px;font-size:11px;gap:9px}.timer-card{padding:20px 22px 16px}.timer-face{width:265px;margin:15px auto}.digits{font-size:61px}.timer-state{font-size:10px}.timer-bottom{margin-top:15px}.primary{min-height:49px}.how{grid-template-columns:1fr;gap:21px;padding:25px 0}.ritual-title{display:block;grid-column:auto}.ritual-title .eyebrow{margin-bottom:7px}.ritual-title h2{font-size:32px}.step{gap:15px}.step p br{display:none}.step h3{font-size:13px;margin-bottom:2px}.step p{font-size:12px}.step-number{width:29px;height:29px}.cooking-note{font-size:10px;padding-top:17px;text-align:left}footer{flex-wrap:wrap;justify-content:space-between;gap:9px;font-size:10px;padding-top:20px}footer>span{width:100%;margin:0 0 5px}.device-note{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+html{scroll-behavior:smooth}
+.header-actions{display:flex;align-items:center;gap:14px}
+.header-link{font-size:13px;font-weight:600;color:var(--rust)}
+.timer-recipe{text-align:center;margin-top:11px;font-size:11px}
+.timer-recipe a{color:var(--rust);font-weight:600}
+.recipes{padding:36px 0 18px;border-bottom:1px solid var(--border);scroll-margin-top:16px}
+.recipes-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:24px}
+.recipes-head .eyebrow{color:var(--text-muted);margin-bottom:8px}
+.recipes-head h2{font-size:36px;line-height:1.08}
+.recipes-nav{display:flex;flex-wrap:wrap;gap:8px}
+.recipes-nav a{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid var(--border);border-radius:999px;background:var(--surface);font-size:12px;font-weight:600}
+.recipes-nav a:hover{background:var(--selected);text-decoration:none}
+.yolk-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.yolk-dot.soft{background:var(--yolk-soft)}.yolk-dot.medium{background:var(--yolk-medium)}.yolk-dot.hard{background:var(--yolk-hard)}
+.recipe-group{padding-top:20px;scroll-margin-top:16px}
+.recipe-group-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.recipe-group-head h3{font-family:var(--display);font-weight:400;font-size:24px;letter-spacing:-.02em}
+.recipe-group-head span{font-size:11px;font-weight:600;color:var(--rust);letter-spacing:.4px}
+.recipe-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.recipe-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:8px}
+.recipe-card.featured{background:var(--selected);border-color:var(--rust)}
+.recipe-badge{align-self:flex-start;background:var(--rust);color:var(--surface);font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+.recipe-card h4{margin:0;font-family:var(--display);font-weight:400;font-size:21px;line-height:1.15}
+.recipe-card p{font-size:12px;line-height:1.6;color:var(--text-muted)}
+.recipe-card .recipe-summary{color:var(--text)}
+.recipe-card strong{color:var(--text)}
+@media(max-width:900px){.recipe-cards{grid-template-columns:1fr}}
+@media(max-width:700px){.header-actions{gap:10px}.header-link{font-size:12px}.recipes-head h2{font-size:30px}}
