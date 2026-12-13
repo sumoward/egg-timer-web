@@ -56,6 +56,22 @@ test('an overdue pause or resume must not hide an alarm', () => {
   assert.equal(transition(run, { type: 'pause' }, 361000).status, 'alarm');
   assert.equal(transition(run, { type: 'resume' }, 361000).status, 'alarm');
 });
+test('pausing preserves milliseconds without extending the cooking deadline', () => {
+  const run = transition(fresh(), { type: 'start' }, 1000);
+  let current = run;
+  for (const now of [1500, 1750, 2001, 2999]) {
+    const paused = transition(current, { type: 'pause' }, now);
+    assert.equal(paused.remaining, (run.deadline - now) / 1000);
+    assert.equal(secondsLeft(paused, now), Math.ceil(paused.remaining));
+    assert.equal(restore(JSON.stringify(paused), now).remaining, paused.remaining);
+    current = transition(paused, { type: 'resume' }, now);
+    assert.equal(current.deadline, run.deadline);
+  }
+  const paused = transition(current, { type: 'pause' }, 3001);
+  const resumed = transition(paused, { type: 'resume' }, 9001);
+  assert.equal(resumed.deadline, run.deadline + 6000);
+  assert.equal(reconcile(resumed, resumed.deadline).status, 'alarm');
+});
 test('invalid, legacy, or missing storage restores safely', () => {
   for (const raw of [null, '', '{}', 'null', 'not json', JSON.stringify({ ...fresh(), preset: '__proto__' }),
     JSON.stringify({ ...fresh(), status: 'running', deadline: null }),

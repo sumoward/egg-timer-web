@@ -7,7 +7,7 @@ export function fresh(preset = 'soft') {
 }
 
 export function secondsLeft(state, now = Date.now()) {
-  return state.status === 'running' ? Math.max(0, Math.ceil((state.deadline - now) / 1000)) : state.remaining;
+  return state.status === 'running' ? Math.max(0, Math.ceil((state.deadline - now) / 1000)) : Math.ceil(state.remaining);
 }
 
 export function reconcile(state, now = Date.now()) {
@@ -23,7 +23,7 @@ export function transition(input, action, now = Date.now()) {
     case 'resume': return ['ready', 'paused'].includes(state.status)
       ? { ...state, status: 'running', deadline: now + state.remaining * 1000 } : state;
     case 'pause': return state.status === 'running'
-      ? { ...state, status: 'paused', remaining: secondsLeft(state, now), deadline: null } : state;
+      ? { ...state, status: 'paused', remaining: Math.max(0, (state.deadline - now) / 1000), deadline: null } : state;
     case 'stop': return state.status === 'alarm' ? { ...state, status: 'finished' } : state;
     case 'ice': return state.phase === 'cook' && ['alarm', 'finished'].includes(state.status)
       ? { ...state, phase: 'ice', status: 'running', remaining: ICE_BATH, deadline: now + ICE_BATH * 1000 } : state;
