@@ -119,7 +119,7 @@ function render() {
     $('timer-caption').textContent = ice ? 'Cool & easy' : names[state.preset];
     $('face-note').textContent = alarm || finished ? (ice ? 'Breakfast is served.' : 'Next stop: ice water.') : paused ? 'The eggs are still cooking.' : ice ? 'Stop the cooking. Keep the goodness.' : 'A little patience. A perfect yolk.';
     $('primary-label').textContent = alarm ? 'Stop alarm' : finished ? (ice ? 'Cook another egg' : 'Start 2-min ice bath') : running ? 'Pause timer' : paused ? 'Resume timer' : 'Start cooking';
-    $('play-icon').hidden = !ready && !paused;
+    $('play-icon').toggleAttribute('hidden', !ready && !paused);
     $('reset').hidden = ready;
     $('reset').textContent = alarm || finished ? (ice ? 'Back to cooking' : 'Skip ice bath / cook again') : 'Cancel / reset timer';
     $('completion').hidden = !alarm && !finished;
