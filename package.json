@@ -1,0 +1,13 @@
+{
+  "name": "egg-timer-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "check": "node --check app.js && node --check timer.js && node --check sw.js && npm run build",
+    "start": "python3 -m http.server 4173 --bind 0.0.0.0 --directory dist"
+  }
+}

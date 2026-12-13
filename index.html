@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fbf7ed">
+  <meta name="description" content="A little timer for a better breakfast. Soft, medium or hard eggs, followed by an ice bath. Install it and cook offline.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Egg, exactly — a little timer for a better breakfast</title>
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#timer">Skip to timer</a>
+  <div class="page">
+    <header class="header">
+      <a class="brand" href="./" aria-label="Egg, exactly home"><span class="brand-egg" aria-hidden="true"></span>egg, exactly<span class="brand-dot">.</span></a>
+      <button class="install" id="install-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5"/></svg><span>Install app</span></button>
+    </header>
+
+    <main>
+      <div class="intro"><p class="eyebrow"><span aria-hidden="true">✳</span> A LITTLE TIMER. A BETTER BREAKFAST.</p><span class="offline" id="offline-status" role="status">Preparing offline use…</span></div>
+      <div class="kitchen">
+        <section class="recipe" aria-labelledby="heading">
+          <h1 id="heading">Your eggs.<br><em>Just right.</em></h1>
+          <p class="lede">However you like your yolk,<br>we’ll take care of the timing.</p>
+          <div class="section-label"><h2>How do you like them?</h2><span>01 / CHOOSE</span></div>
+          <div class="presets" role="group" aria-label="Egg doneness">
+            <button class="preset selected" data-preset="soft" aria-pressed="true"><span class="egg-cut soft" aria-hidden="true"><span></span></span><strong>Soft</strong><span class="texture">Runny & golden</span><span class="minutes">6 <small>min</small></span><span class="selection" aria-hidden="true">✓</span></button>
+            <button class="preset" data-preset="medium" aria-pressed="false"><span class="egg-cut medium" aria-hidden="true"><span></span></span><strong>Medium</strong><span class="texture">A jammy centre</span><span class="minutes">8 <small>min</small></span><span class="selection" aria-hidden="true">✓</span></button>
+            <button class="preset" data-preset="hard" aria-pressed="false"><span class="egg-cut hard" aria-hidden="true"><span></span></span><strong>Hard</strong><span class="texture">Firm all the way</span><span class="minutes">11 <small>min</small></span><span class="selection" aria-hidden="true">✓</span></button>
+          </div>
+          <p class="preset-help" id="preset-help">Pick your perfect yolk. We’ll do the rest.</p>
+          <div class="method"><span class="method-icon" aria-hidden="true">↳</span><p>Made for <strong>large, fridge-cold eggs</strong>, lowered into <strong>boiling water</strong>. Keep a gentle boil.</p></div>
+        </section>
+
+        <section class="timer-card" id="timer" aria-label="Egg timer" tabindex="-1">
+          <div class="timer-top"><span class="eyebrow" id="phase-label">THE BOIL</span><span class="timer-state" id="state-label">Ready when you are</span></div>
+          <div class="timer-face" id="timer-face">
+            <svg class="ring" viewBox="0 0 300 300" aria-hidden="true"><circle class="ring-track" cx="150" cy="150" r="139"/><circle class="ring-progress" id="progress" cx="150" cy="150" r="139"/></svg>
+            <div class="face-content"><span class="little-egg" id="face-egg" aria-hidden="true"><span></span></span><span class="timer-caption" id="timer-caption">Soft & golden</span><div class="digits" id="countdown" role="timer" aria-label="6 minutes remaining">06:00</div><span class="face-note" id="face-note">A little patience. A perfect yolk.</span></div>
+          </div>
+          <div class="completion" id="completion" role="alert" hidden><strong id="completion-title"></strong><p id="completion-copy"></p></div>
+          <div class="controls">
+            <button class="primary" id="primary"><span id="primary-label">Start cooking</span><svg id="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7Z"/></svg></button>
+            <button class="secondary" id="reset" hidden>Reset timer</button>
+            <button class="sound-retry" id="sound-retry" hidden>Enable alarm sound</button>
+          </div>
+          <p class="start-hint" id="start-hint">Start when your eggs go into the water.</p>
+          <div class="timer-bottom"><label><input id="keep-awake" type="checkbox" checked> Keep screen awake</label><button class="sound-test" id="sound-test">Test sound <span aria-hidden="true">♪</span></button></div>
+          <p class="device-note" id="device-note">Keep this app open and your volume on. Sleeping or closed apps can’t ring on time; the countdown catches up when you return.</p>
+          <p class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></p>
+          <p class="storage-warning" id="storage-warning" role="status" hidden>Storage is unavailable. Keep this tab open: your timer cannot survive a reload.</p>
+        </section>
+      </div>
+
+      <section class="how" aria-label="A simple breakfast ritual">
+        <div class="ritual-title"><p class="eyebrow">GOOD EGGS, NO GUESSWORK</p><h2>A simple little ritual.</h2></div>
+        <div class="step"><span class="step-number">1</span><div><h3>In at the boil.</h3><p>Lower eggs in gently.<br>Start your chosen timer.</p></div></div>
+        <div class="step"><span class="step-number cool">2</span><div><h3>Cool things down.</h3><p>Transfer to ice water, then<br>start the 2-minute ice bath.</p></div></div>
+        <div class="step final-step"><span class="step-number">3</span><div><h3>Crack. Enjoy. Repeat.</h3><p>A pinch of salt.<br>A very good morning.</p></div></div>
+      </section>
+      <p class="cooking-note">Every egg is a little different. Size, temperature, altitude and preference can change your perfect time.</p>
+    </main>
+    <footer><span>Small app. Very good eggs.</span><a href="https://sumoward.github.io/egg-timer-site/">Meet the collection <span aria-hidden="true">↗</span></a><a href="https://github.com/sumoward/egg-timer-web">Source & privacy <span aria-hidden="true">↗</span></a></footer>
+  </div>
+  <dialog id="install-dialog" aria-labelledby="install-title"><button class="dialog-close" id="install-close" aria-label="Close installation instructions">×</button><span class="little-egg" aria-hidden="true"><span></span></span><p class="eyebrow">ALWAYS AT HAND</p><h2 id="install-title">Make room for<br><em>a better breakfast.</em></h2><p>Add Egg, exactly to your home screen or desktop. No account. No tracking. Works offline once the app says “Ready offline”.</p><button class="primary" id="install-native" hidden>Install Egg, exactly</button><h3>iPhone or iPad</h3><p>Open in Safari, tap Share, then <strong>Add to Home Screen</strong> (look under More if needed).</p><h3>Android or desktop</h3><p>In Chrome or Edge, use <strong>Install app</strong> or <strong>Add to Home screen</strong> in the browser menu. On Mac, Safari also offers File → Add to Dock.</p><p class="dialog-note">Installation depends on your browser. Offline use also works in a normal tab. A web app cannot wake your phone to sound an alarm.</p></dialog>
+  <noscript><div class="noscript">JavaScript is needed for the timer. Cooking guide: soft 6 minutes, medium 8, hard 11, then 2 minutes in ice water.</div></noscript>
+</body>
+</html>
