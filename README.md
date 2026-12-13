@@ -1,5 +1,9 @@
 # Egg, exactly — the web app
 
+[![Pages CI](https://github.com/sumoward/egg-timer-web/actions/workflows/pages.yml/badge.svg)](https://github.com/sumoward/egg-timer-web/actions/workflows/pages.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1f7a4c.svg)](LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-1f7a4c.svg)](package.json)
+
 A little timer for a better breakfast. **Day 4** of Brian's [egg timer collection](https://github.com/sumoward/egg-timer-site).
 
 Run locally using the instructions below, or deploy to HTTPS for installation on other devices. This is an installable, offline-capable PWA, not an app-store listing. The optional Pages deployment uses https://sumoward.github.io/egg-timer-web/ only when enabled; this is not a claim that a hosted instance is live.
