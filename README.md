@@ -2,7 +2,7 @@
 
 A little timer for a better breakfast. **Day 4** of Brian's [egg timer collection](https://github.com/sumoward/egg-timer-site).
 
-Open https://sumoward.github.io/egg-timer-web/ after the Pages deployment succeeds. This is an installable, offline-capable PWA, not an app-store listing.
+Run locally using the instructions below, or deploy to HTTPS for installation on other devices. This is an installable, offline-capable PWA, not an app-store listing. The optional Pages deployment uses https://sumoward.github.io/egg-timer-web/ only when enabled; this is not a claim that a hosted instance is live.
 
 ## Cook
 
@@ -44,7 +44,9 @@ To regenerate original PNG icons: `python3 scripts/generate_icons.py` (standard 
 
 ## Deploy on GitHub Pages
 
-In [Settings → Pages](https://github.com/sumoward/egg-timer-web/settings/pages), set **Build and deployment → Source → GitHub Actions**. The included workflow tests/builds pull requests, then publishes `dist/` on pushes to `main`. GitHub Pages must be enabled by a repository administrator if the integration lacks permission.
+Hosting is optional. The included workflow always tests/builds pull requests and `main`, but checks the Pages configuration before deploying. If Pages is disabled, inaccessible, or not configured for GitHub Actions, deployment is skipped without failing the build.
+
+To opt in later, a repository administrator can set **Build and deployment → Source → GitHub Actions** in [Settings → Pages](https://github.com/sumoward/egg-timer-web/settings/pages), then run **Test and deploy** from the Actions tab (or push to `main`). It publishes `dist/` to the project URL above.
 
 ## Privacy & credits
 

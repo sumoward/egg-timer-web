@@ -17,6 +17,11 @@ jobs:
   check:
     name: Test and build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      pages_enabled: ${{ steps.pages.outputs.enabled }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,8 +32,24 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      - name: Check optional Pages deployment
+        id: pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            try {
+              const { data } = await github.rest.repos.getPages(context.repo);
+              const enabled = data.build_type === 'workflow';
+              core.setOutput('enabled', String(enabled));
+              if (!enabled) core.notice('Pages is not configured for GitHub Actions; skipping deployment.');
+            } catch (error) {
+              if (![403, 404].includes(error.status)) throw error;
+              core.setOutput('enabled', 'false');
+              core.notice('Pages is disabled or inaccessible; build passed, deployment skipped.');
+            }
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.check.outputs.pages_enabled == 'true'
     needs: check
     runs-on: ubuntu-latest
     permissions:
