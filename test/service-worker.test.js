@@ -15,7 +15,7 @@ test('offline worker is project-scoped and never deletes sibling app caches', as
     URL, Response,
     self: { location: { origin: 'https://sumoward.github.io' }, registration: { scope: 'https://sumoward.github.io/egg-timer-web/' },
       clients: { claim: async () => { claimed = true; } }, addEventListener: (type, cb) => { listeners[type] = cb; } },
-    caches: { open: async () => cache, keys: async () => ['egg-exactly-web-shell-v0', 'egg-exactly-web-shell-v4', 'other-app-cache'], delete: async key => deleted.push(key) },
+    caches: { open: async () => cache, keys: async () => ['egg-exactly-web-shell-v0', 'egg-exactly-web-shell-v5', 'other-app-cache'], delete: async key => deleted.push(key) },
     fetch: async () => { throw new Error('offline'); }
   };
   vm.runInNewContext(await readFile(new URL('../sw.js', import.meta.url), 'utf8'), sandbox);
@@ -34,4 +34,46 @@ test('offline worker is project-scoped and never deletes sibling app caches', as
   assert.equal(await (await response).text(), 'cached app');
   listeners.fetch(event('https://sumoward.github.io/egg-timer-web/unknown', 'navigate'));
   assert.equal(await (await response).text(), 'cached page');
+});
+
+test('offline alarm serves byte ranges, including Safari probes and suffixes', async () => {
+  const listeners = {};
+  const bytes = new Uint8Array([82, 73, 70, 70, 1, 2, 3, 4]);
+  const sandbox = {
+    URL, Response, Headers,
+    self: { location: { origin: 'https://sumoward.github.io' }, registration: { scope: 'https://sumoward.github.io/egg-timer-web/' },
+      addEventListener: (type, callback) => { listeners[type] = callback; } },
+    caches: { open: async () => ({ match: async () => new Response(bytes, { headers: { 'Content-Type': 'audio/wav' } }) }) },
+    fetch: async () => { throw new Error('offline'); }
+  };
+  vm.runInNewContext(await readFile(new URL('../sw.js', import.meta.url), 'utf8'), sandbox);
+  async function request(range) {
+    let response;
+    listeners.fetch({ request: { url: 'https://sumoward.github.io/egg-timer-web/assets/bell.wav', method: 'GET', headers: new Headers(range ? { Range: range } : {}) },
+      respondWith: promise => { response = promise; } });
+    return response;
+  }
+  for (const [range, contentRange, expected] of [
+    ['bytes=0-1', 'bytes 0-1/8', [82, 73]],
+    ['bytes=4-', 'bytes 4-7/8', [1, 2, 3, 4]],
+    ['bytes=-2', 'bytes 6-7/8', [3, 4]],
+    ['bytes=6-99', 'bytes 6-7/8', [3, 4]]
+  ]) {
+    const response = await request(range);
+    assert.equal(response.status, 206, range);
+    assert.equal(response.headers.get('Content-Range'), contentRange);
+    assert.equal(response.headers.get('Content-Length'), String(expected.length));
+    assert.equal(response.headers.get('Content-Type'), 'audio/wav');
+    assert.deepEqual([...new Uint8Array(await response.arrayBuffer())], expected);
+  }
+  for (const range of ['bytes=99-', 'bytes=-0']) {
+    const response = await request(range);
+    assert.equal(response.status, 416);
+    assert.equal(response.headers.get('Content-Range'), 'bytes */8');
+  }
+  for (const range of [undefined, 'invalid', 'bytes=0-1,4-5']) {
+    const response = await request(range);
+    assert.equal(response.status, 200);
+    assert.deepEqual([...new Uint8Array(await response.arrayBuffer())], [...bytes]);
+  }
 });
