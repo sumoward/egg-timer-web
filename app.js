@@ -124,7 +124,9 @@ function render() {
     $('reset').textContent = alarm || finished ? (ice ? 'Back to cooking' : 'Skip ice bath / cook again') : 'Cancel / reset timer';
     $('completion').hidden = !alarm && !finished;
     $('completion-title').textContent = ice ? 'Cool, calm & ready to eat.' : 'Your eggs are ready!';
-    $('completion-copy').textContent = ice ? 'Take your eggs out of the ice water. Enjoy.' : 'Transfer your eggs to ice water. Stop the alarm, then start the 2-minute ice bath.';
+    $('completion-copy').textContent = ice ? 'Take your eggs out of the ice water. Enjoy.'
+      : finished ? 'Transfer your eggs to ice water, then start the 2-minute ice bath when you’re ready.'
+        : 'Transfer your eggs to ice water. Stop the alarm, then start the 2-minute ice bath.';
     if (alarm && state.deadline) {
       $('completion-copy').textContent += ` Ready since ${new Date(state.deadline).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.`;
     }
