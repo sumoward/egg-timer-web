@@ -1,5 +1,5 @@
 import { cp, mkdir, rm, readFile, access } from 'node:fs/promises';
-const files = ['index.html', 'styles.css', 'app.js', 'timer.js', 'sw.js', 'manifest.webmanifest', 'assets'];
+const files = ['index.html', 'styles.css', 'app.js', 'timer.js', 'sw.js', 'manifest.webmanifest', 'LICENSE', 'assets'];
 const manifest = JSON.parse(await readFile('manifest.webmanifest', 'utf8'));
 for (const icon of manifest.icons) await access(icon.src);
 const sw = await readFile('sw.js', 'utf8');
