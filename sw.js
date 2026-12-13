@@ -1,5 +1,5 @@
 // Bump the version whenever the app shell changes. Updates wait until all old tabs close.
-const CACHE = 'egg-exactly-web-shell-v7';
+const CACHE = 'egg-exactly-web-shell-v8';
 const ASSETS = [
   './', './index.html', './styles.css', './app.js', './timer.js', './manifest.webmanifest', './LICENSE',
   './assets/dm-sans-OFL.txt', './assets/libre-caslon-OFL.txt',

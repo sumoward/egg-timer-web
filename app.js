@@ -132,6 +132,8 @@ function render() {
     }
     $('start-hint').textContent = paused ? 'Pausing the timer does not pause the cooking.' : finished && !ice ? 'Start the ice bath only after transferring your eggs.' : running ? (ice ? 'Two cool minutes. Then you’re all set.' : 'We’re counting. You put the toast on.') : ready ? 'Start when your eggs go into the water.' : alarm ? 'The alert stays here until you stop it.' : 'Here’s to a very good breakfast.';
     $('preset-help').textContent = ready ? 'Pick your perfect yolk. We’ll do the rest.' : 'One timer at a time. Reset to change your eggs.';
+    $('recipe-link').href = `#recipes-${state.preset}`;
+    $('recipe-link').textContent = `Ideas for ${state.preset} eggs ↓`;
     document.querySelectorAll('[data-preset]').forEach(button => {
       const selected = button.dataset.preset === state.preset;
       button.disabled = !ready;

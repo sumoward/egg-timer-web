@@ -19,7 +19,7 @@
   <div class="page">
     <header class="header">
       <a class="brand" href="./" aria-label="Egg, exactly home"><span class="brand-egg" aria-hidden="true"></span>egg, exactly<span class="brand-dot">.</span></a>
-      <button class="install" id="install-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5"/></svg><span>Install app</span></button>
+      <div class="header-actions"><a class="header-link" href="#recipes">Recipes</a><button class="install" id="install-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5"/></svg><span>Install app</span></button></div>
     </header>
 
     <main>
@@ -52,6 +52,7 @@
           </div>
           <p class="start-hint" id="start-hint">Start when your eggs go into the water.</p>
           <div class="timer-bottom"><label><input id="keep-awake" type="checkbox" checked> Keep screen awake</label><button class="sound-test" id="sound-test">Test sound <span aria-hidden="true">♪</span></button></div>
+          <p class="timer-recipe"><a id="recipe-link" href="#recipes-soft">Ideas for soft eggs ↓</a></p>
           <p class="device-note" id="device-note">Keep this app open and your volume on. Sleeping or closed apps can’t ring on time; the countdown catches up when you return.</p>
           <p class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></p>
           <p class="storage-warning" id="storage-warning" role="status" hidden>Storage is unavailable. Keep this tab open: your timer cannot survive a reload.</p>
@@ -65,8 +66,95 @@
         <div class="step final-step"><span class="step-number">3</span><div><h3>Crack. Enjoy. Repeat.</h3><p>A pinch of salt.<br> A very good morning.</p></div></div>
       </section>
       <p class="cooking-note">Every egg is a little different. Size, temperature, altitude and preference can change your perfect time.</p>
+
+      <section class="recipes" id="recipes" aria-labelledby="recipes-heading">
+        <div class="recipes-head">
+          <div>
+            <p class="eyebrow">WHAT TO DO WITH YOUR EGGS</p>
+            <h2 id="recipes-heading">Simple recipes for <em>every yolk.</em></h2>
+          </div>
+          <nav class="recipes-nav" aria-label="Jump to recipes by doneness">
+            <a href="#recipes-soft"><span class="yolk-dot soft" aria-hidden="true"></span>Soft · 6 min</a>
+            <a href="#recipes-medium"><span class="yolk-dot medium" aria-hidden="true"></span>Medium · 8 min</a>
+            <a href="#recipes-hard"><span class="yolk-dot hard" aria-hidden="true"></span>Hard · 11 min</a>
+          </nav>
+        </div>
+
+        <div class="recipe-group" id="recipes-soft">
+          <div class="recipe-group-head"><h3>Soft-boiled</h3><span>6 min · Runny &amp; golden</span></div>
+          <div class="recipe-cards">
+            <article class="recipe-card featured">
+              <span class="recipe-badge">Start here</span>
+              <h4>Dippy Eggs &amp; Soldiers</h4>
+              <p class="recipe-summary">Warm toast cut into strips for dipping straight into a runny golden yolk.</p>
+              <p><strong>Need:</strong> 1–2 soft-boiled eggs, thick-sliced bread, plenty of salted butter, flaky sea salt and black pepper.</p>
+              <p><strong>Make it:</strong> Toast bread until golden and spread generously with butter while hot so it melts right in and makes every bite tasty. Slice into strips (“soldiers”), tap the top off your egg in an egg cup, season the yolk, and dip away.</p>
+            </article>
+            <article class="recipe-card">
+              <h4>Soft Egg over Avocado Toast</h4>
+              <p class="recipe-summary">Smashed avocado on warm toast crowned with a halved soft-boiled egg so the yolk becomes the sauce.</p>
+              <p><strong>Need:</strong> Soft-boiled egg, ripe avocado, sourdough toast, butter or olive oil, lemon juice, chilli flakes, salt.</p>
+              <p><strong>Make it:</strong> Mash avocado with lemon and salt onto warm buttered toast. Halve the peeled soft-boiled egg on top and finish with pepper and chilli flakes.</p>
+            </article>
+            <article class="recipe-card">
+              <h4>Warm Asparagus &amp; Soft Egg</h4>
+              <p class="recipe-summary">Tender green asparagus tossed in melted butter with a soft-boiled egg broken over the spears.</p>
+              <p><strong>Need:</strong> Soft-boiled egg, asparagus, knob of salted butter, lemon zest, shaved Parmesan (optional), salt and pepper.</p>
+              <p><strong>Make it:</strong> Steam or pan-sear asparagus for 3–4 minutes, toss with butter and salt, then slice a peeled soft-boiled egg open on top so the yolk dresses the spears.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="recipe-group" id="recipes-medium">
+          <div class="recipe-group-head"><h3>Medium-boiled</h3><span>8 min · A jammy centre</span></div>
+          <div class="recipe-cards">
+            <article class="recipe-card">
+              <h4>Ramen-Style Jammy Eggs</h4>
+              <p class="recipe-summary">Halved glossy jammy eggs over hot noodle soup — or quickly marinated in soy sauce for savoury depth.</p>
+              <p><strong>Need:</strong> Medium-boiled eggs, hot ramen, sliced spring onions, sesame oil. Optional marinade: 2 tbsp soy sauce, 1 tbsp mirin (or a pinch of sugar), 2 tbsp water.</p>
+              <p><strong>Make it:</strong> Peel and halve lengthwise over hot noodles, or soak whole peeled eggs in the soy marinade for 30 minutes to overnight.</p>
+            </article>
+            <article class="recipe-card">
+              <h4>Jammy Egg &amp; Herb Grain Bowl</h4>
+              <p class="recipe-summary">Warm rice, quinoa or farro topped with greens, roasted veg and a halved jammy egg.</p>
+              <p><strong>Need:</strong> Medium-boiled egg, cooked grains, spinach or rocket, cherry tomatoes or roasted veg, olive oil, lemon, fresh herbs.</p>
+              <p><strong>Make it:</strong> Pile warm grains and veg into a bowl, nestle in the halved jammy egg, and finish with olive oil, lemon juice, herbs and flaky salt.</p>
+            </article>
+            <article class="recipe-card">
+              <h4>Buttered Toast with Jammy Egg &amp; Chilli Crisp</h4>
+              <p class="recipe-summary">Thick buttered toast layered with sliced jammy egg, crunchy chilli crisp and fresh chives.</p>
+              <p><strong>Need:</strong> Medium-boiled egg, thick toast, salted butter, chilli crisp (or hot sauce), chopped chives.</p>
+              <p><strong>Make it:</strong> Butter warm toast generously, lay sliced jammy egg over the top, spoon on chilli crisp and scatter with chives.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="recipe-group" id="recipes-hard">
+          <div class="recipe-group-head"><h3>Hard-boiled</h3><span>11 min · Firm all the way</span></div>
+          <div class="recipe-cards">
+            <article class="recipe-card">
+              <h4>Classic Egg Salad Sandwich</h4>
+              <p class="recipe-summary">Creamy, herby chopped hard-boiled eggs folded with mayonnaise, Dijon mustard and chives on buttered bread.</p>
+              <p><strong>Need:</strong> 2–3 cooled hard-boiled eggs, 2 tbsp mayonnaise, 1 tsp Dijon mustard, chopped chives, salt, pepper, soft bread and butter.</p>
+              <p><strong>Make it:</strong> Peel and roughly chop the eggs, mix with mayo, mustard, chives, salt and pepper, and pile onto lightly buttered bread with crisp lettuce.</p>
+            </article>
+            <article class="recipe-card">
+              <h4>Simple Devilled Eggs</h4>
+              <p class="recipe-summary">Halved hard-boiled eggs filled with a whipped, tangy yolk mixture dusted with paprika.</p>
+              <p><strong>Need:</strong> 4 hard-boiled eggs, 2–3 tbsp mayonnaise, 1 tsp Dijon mustard, ½ tsp lemon juice or vinegar, salt, pepper, paprika.</p>
+              <p><strong>Make it:</strong> Halve peeled eggs lengthwise, mash the yolks smooth with mayo, mustard, lemon, salt and pepper, spoon back into the whites, and dust with paprika.</p>
+            </article>
+            <article class="recipe-card">
+              <h4>Salade Niçoise</h4>
+              <p class="recipe-summary">Quartered hard-boiled eggs paired with crisp greens, baby potatoes, green beans, tomatoes, olives and vinaigrette.</p>
+              <p><strong>Need:</strong> Hard-boiled eggs, salad greens, boiled baby potatoes, green beans, cherry tomatoes, olives, tuna (optional), olive oil &amp; lemon dressing.</p>
+              <p><strong>Make it:</strong> Arrange greens and veg on a plate, tuck in quartered hard-boiled eggs, season well and drizzle with vinaigrette.</p>
+            </article>
+          </div>
+        </div>
+      </section>
     </main>
-    <footer><span>Small app. Very good eggs.</span><a href="https://sumoward.github.io/egg-timer-site/">Meet the collection <span aria-hidden="true">↗</span></a><a href="https://github.com/sumoward/egg-timer-web">Source & privacy <span aria-hidden="true">↗</span></a></footer>
+    <footer><span>Small app. Very good eggs.</span><a href="#recipes">Recipes</a><a href="https://sumoward.github.io/egg-timer-site/">Meet the collection <span aria-hidden="true">↗</span></a><a href="https://github.com/sumoward/egg-timer-web">Source & privacy <span aria-hidden="true">↗</span></a></footer>
   </div>
   <dialog id="install-dialog" aria-labelledby="install-title"><button class="dialog-close" id="install-close" aria-label="Close installation instructions">×</button><span class="little-egg" aria-hidden="true"><span></span></span><p class="eyebrow">ALWAYS AT HAND</p><h2 id="install-title">Make room for<br><em>a better breakfast.</em></h2><p>Add Egg, exactly to your home screen or desktop. No account. No tracking. Works offline once the app says “Ready offline”.</p><button class="primary" id="install-native" hidden>Install Egg, exactly</button><h3>iPhone or iPad</h3><p>Open in Safari, tap Share, then <strong>Add to Home Screen</strong> (look under More if needed).</p><h3>Android or desktop</h3><p>In Chrome or Edge, use <strong>Install app</strong> or <strong>Add to Home screen</strong> in the browser menu. On Mac, Safari also offers File → Add to Dock.</p><p class="dialog-note">Installation depends on your browser. Offline use also works in a normal tab. A web app cannot wake your phone to sound an alarm.</p></dialog>
   <noscript><div class="noscript">JavaScript is needed for the timer. Cooking guide: soft 6 minutes, medium 8, hard 11, then 2 minutes in ice water.</div></noscript>

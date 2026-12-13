@@ -15,7 +15,7 @@ test('offline worker is project-scoped and never deletes sibling app caches', as
     URL, Response,
     self: { location: { origin: 'https://sumoward.github.io' }, registration: { scope: 'https://sumoward.github.io/egg-timer-web/' },
       clients: { claim: async () => { claimed = true; } }, addEventListener: (type, cb) => { listeners[type] = cb; } },
-    caches: { open: async () => cache, keys: async () => ['egg-exactly-web-shell-v0', 'egg-exactly-web-shell-v7', 'other-app-cache'], delete: async key => deleted.push(key) },
+    caches: { open: async () => cache, keys: async () => ['egg-exactly-web-shell-v0', 'egg-exactly-web-shell-v8', 'other-app-cache'], delete: async key => deleted.push(key) },
     fetch: async () => { throw new Error('offline'); }
   };
   vm.runInNewContext(await readFile(new URL('../sw.js', import.meta.url), 'utf8'), sandbox);
