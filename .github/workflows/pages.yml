@@ -29,7 +29,7 @@ jobs:
           node-version: '22'
       - run: npm test
       - run: npm run check
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
       - name: Check optional Pages deployment
