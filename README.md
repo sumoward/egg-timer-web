@@ -57,3 +57,11 @@ To opt in later, a repository administrator can set **Build and deployment → S
 No account, analytics, tracking, cookies, third-party requests, or backend. Your selected preset and timer live only in localStorage on this browser; app assets live in the service-worker cache. External collection/source links navigate only when clicked. Clear this site's browser data to remove both.
 
 Cream, terracotta and yolk-gold styling, and locally hosted DM Sans / Libre Caslon Display fonts, follow [the showcase](https://github.com/sumoward/egg-timer-site). Font license notices are in `assets/`. The original three-note bell is from [the Chrome extension](https://github.com/sumoward/egg-timer-chrome), copyright 2026 Brian Ward, MIT (see LICENSE). The egg artwork and PNG icon generator are original. MIT licensed.
+
+## Documentation
+
+- [Wiki](https://github.com/sumoward/egg-timer-web/wiki) — project notes and AI lessons learned.
+- [Contributing](CONTRIBUTING.md)
+- [Security](SECURITY.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- Licence: MIT — see [`LICENSE`](LICENSE).
